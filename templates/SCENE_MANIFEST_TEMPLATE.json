@@ -1,0 +1,52 @@
+{
+  "project": {
+    "name": "project_name",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_seconds": 30,
+    "coordinate_space": "normalized_0_to_1",
+    "units_3d": "meters",
+    "title_safe_area": {"left": 0.08, "right": 0.08, "top": 0.08, "bottom": 0.12}
+  },
+  "scenes": [
+    {
+      "id": "scene_001",
+      "start": 0.0,
+      "end": 3.0,
+      "narration": "Exact phrase being illustrated",
+      "visual_intent": "One-sentence explanation of what viewer should understand",
+      "factual_status": "verified",
+      "camera": {"target": [0.5, 0.55], "framing": "medium", "move": "slow_push", "must_keep_in_frame": ["hero"]},
+      "objects": [
+        {
+          "id": "hero",
+          "procedural_source": "REPLACE_WITH_ASSET_PATH_OR_GENERATOR",
+          "role": "main_explanatory_object",
+          "position": [0.5, 0.58],
+          "size": [0.52, 0.30],
+          "rotation_degrees": 0,
+          "z_order": 10,
+          "anchor": "center",
+          "orientation_note": "Front label faces camera; top edge is up",
+          "support": "rests_on_table",
+          "allowed_crop": false,
+          "motion": {"type": "settle", "start": 0.2, "end": 0.8},
+          "critical": true,
+          "geometry_3d": {
+            "units": "meters",
+            "expected_dimensions": [0.15, 0.08, 0.04],
+            "origin": "center",
+            "up_axis": "Y",
+            "front_axis": "-Z",
+            "must_be_closed_mesh": false,
+            "expected_components": 1
+          }
+        }
+      ],
+      "must_show": ["hero"],
+      "must_not_imply": ["The object is powered when it is disconnected"],
+      "audio_cues": [{"type": "soft_thud", "at": 0.75, "linked_object": "hero"}]
+    }
+  ]
+}
